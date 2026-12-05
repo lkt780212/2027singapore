@@ -1,0 +1,1959 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>싱가포르 가족여행</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 레이아웃: 상단 보딩패스 헤더, 본문 3개 탭(일정·준비물·정보), 일정은 MRT 노선도 + 일러스트 카드 */
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F3F6F5;
+  --surface: #FFFFFF;
+  --fg: #12262B;
+  --muted: #54666B;
+  --rule: #D3DCDA;
+  --accent: #0A6C68;
+  --accent-soft: #E0F0EE;
+  --sign-bg: #12262B;
+  --sign-fg: #F3F6F5;
+  --sign-muted: #9FB3B6;
+  --warn-bg: #FFF3D6;
+  --warn-fg: #5E3C00;
+  --art-bg: #EAF3F2;
+  --l1: #D42E12;
+  --l2: #009645;
+  --l3: #E8920A;
+  --l4: #005EC4;
+  --l5: #9900AA;
+  --l6: #9D5B25;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D191C;
+    --surface: #152427;
+    --fg: #E5EEEC;
+    --muted: #93A6A9;
+    --rule: #28393D;
+    --accent: #4CC3B8;
+    --accent-soft: #17383A;
+    --sign-bg: #091214;
+    --sign-fg: #E5EEEC;
+    --sign-muted: #7E9498;
+    --warn-bg: #3A2E10;
+    --warn-fg: #F5D58A;
+    --art-bg: #1B3034;
+    --l1: #F0574A;
+    --l2: #2BBF70;
+    --l3: #F5A524;
+    --l4: #5B9DF5;
+    --l5: #CC6BD9;
+    --l6: #C8824B;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0D191C;
+  --surface: #152427;
+  --fg: #E5EEEC;
+  --muted: #93A6A9;
+  --rule: #28393D;
+  --accent: #4CC3B8;
+  --accent-soft: #17383A;
+  --sign-bg: #091214;
+  --sign-fg: #E5EEEC;
+  --sign-muted: #7E9498;
+  --warn-bg: #3A2E10;
+  --warn-fg: #F5D58A;
+  --art-bg: #1B3034;
+  --l1: #F0574A;
+  --l2: #2BBF70;
+  --l3: #F5A524;
+  --l4: #5B9DF5;
+  --l5: #CC6BD9;
+  --l6: #C8824B;
+  color-scheme: dark;
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  width: 100%;
+  max-width: 752px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* 상단 보딩패스 헤더 */
+.sign {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(76, 195, 184, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 10% 92%, rgba(232, 146, 10, 0.16) 0%, transparent 42%),
+    linear-gradient(148deg, #09181C 0%, #102B31 54%, #0B1E24 100%);
+  color: #F4FAF9;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px);
+}
+.sign::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: .55;
+}
+.sign .wrap { position: relative; z-index: 1; padding-bottom: 20px; }
+.sign-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.route-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: #9EE8E0;
+}
+.sign-right { display: flex; align-items: center; gap: 8px; }
+.dday-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(76, 195, 184, 0.18);
+  border: 1px solid rgba(114, 224, 214, 0.38);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #DDFBF8;
+  font-variant-numeric: tabular-nums;
+}
+.sign-edit-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 250, 249, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sign-edit-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.sign h1 {
+  font-size: clamp(28px, 8vw, 42px);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 12px;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+.sign-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 8px;
+}
+.sign .dates {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  color: #CFE3E0;
+  margin-top: 0;
+}
+.meta-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #B4CECC;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* 헤더 내 항공·숙소 보딩패스 카드 */
+.trip-pass {
+  margin-top: 16px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 13px 15px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pass-flights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .pass-flights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+.pass-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pass-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #84DDD5;
+}
+.pass-tag.ret { color: #F5C36D; }
+.pass-tag.stay { color: #B4D4FF; }
+.pass-val {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #F4FAF9;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pass-stay {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.pass-tz {
+  font-size: 11px;
+  color: rgba(207, 227, 224, 0.65);
+  white-space: nowrap;
+}
+.trip-edit {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trip-edit[hidden] { display: none !important; }
+.trip-edit label { font-size: 12px; color: #B4CECC; }
+.trip-edit .in {
+  min-height: 40px;
+  padding: 7px 10px;
+  background: rgba(6, 16, 19, 0.55);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #F4FAF9;
+  font-size: 14px;
+}
+.stripe { display: flex; height: 5px; position: relative; z-index: 1; }
+.stripe i { flex: 1; }
+
+/* 공통 레이아웃 및 컴포넌트 */
+main { padding-block: 20px 110px; }
+.panel { display: flex; flex-direction: column; gap: 18px; }
+.panel[hidden] { display: none !important; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 16px;
+}
+.h { font-size: 17px; font-weight: 700; }
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.note { font-size: 13px; color: var(--muted); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 13px; color: var(--muted); }
+.in {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-size: 16px;
+}
+textarea.in { resize: vertical; min-height: 84px; }
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  font-weight: 500;
+}
+.btn.sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: 99px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* 일정 탭: 날짜 선택 */
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.daybtn {
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-bottom: 4px solid var(--c);
+  border-radius: 10px 10px 4px 4px;
+  padding: 8px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  min-height: 66px;
+  transition: transform .12s ease;
+}
+.daybtn:active { transform: scale(0.97); }
+.daybtn .dn { font-family: var(--f-mono); font-size: 10px; letter-spacing: .06em; }
+.daybtn .dd { font-size: 17px; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+.daybtn .dw { font-size: 12px; }
+.daybtn[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  border-bottom-color: var(--c);
+}
+.daybtn[aria-pressed="true"] .dd { color: var(--bg); }
+.dayhead-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dayhead h2 { font-size: 22px; font-weight: 900; margin-top: 2px; }
+
+/* MRT 노선도 타임라인 + 미니 일러스트 카드 */
+.route { margin-top: 6px; }
+.stop { position: relative; padding: 0 0 18px 36px; }
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--c);
+}
+.stop:first-child::before { top: 20px; }
+.stop:last-child::before { bottom: auto; height: 20px; }
+.stop:last-child { padding-bottom: 4px; }
+.dot {
+  position: absolute;
+  left: 1px;
+  top: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 4px solid var(--c);
+  background: var(--surface);
+  padding: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.dot::before { content: ""; position: absolute; inset: -10px; }
+.dot[aria-pressed="true"] { background: var(--c); }
+.dot[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.stop-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 13px;
+  transition: opacity .2s ease;
+}
+.stop.done .stop-card { opacity: .65; }
+.stop-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.stop-art {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--art-bg);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stop-art svg { width: 100%; height: 100%; display: block; }
+.stop-text { flex: 1; min-width: 0; }
+.stime-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stime {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .02em;
+}
+.sbadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+.sname { font-size: 16px; font-weight: 700; margin-top: 2px; line-height: 1.35; }
+.snote { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.5; word-break: keep-all; }
+.stop.done .sname { color: var(--muted); text-decoration: line-through; }
+.rm {
+  margin-top: 6px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tip {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.tip b { font-weight: 700; }
+.addrow { display: flex; gap: 8px; }
+.addrow .in { flex: 1; min-width: 0; }
+
+/* 구간별 이동 안내 카드 */
+.move {
+  margin-top: 10px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.move summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+  user-select: none;
+}
+.move summary::-webkit-details-marker { display: none; }
+.move summary::after {
+  content: "▾";
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform .18s ease;
+}
+.move[open] summary::after { transform: rotate(180deg); }
+.mtag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+}
+.mline {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--lc, var(--accent));
+  color: #FFFFFF;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.mtime {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.move-body {
+  padding: 0 11px 11px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.msteps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 9px;
+  font-size: 13px;
+}
+.msteps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.mnum {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.malt {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.malt b { color: var(--fg); }
+.mmap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 2px 0;
+}
+.mmap:hover { text-decoration: underline; }
+.line-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* 준비물 탭 */
+.bar {
+  height: 9px;
+  background: var(--rule);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+.group h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--rule);
+}
+.item:last-child { border-bottom: 0; }
+.item input[type=checkbox] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  flex: none;
+  cursor: pointer;
+}
+.item label { flex: 1; min-width: 0; cursor: pointer; padding: 8px 0; }
+.item input:checked + label { color: var(--muted); text-decoration: line-through; }
+
+/* 정보 탭: 세그먼트 메뉴 + 일정별 관광지 가이드 */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 5px;
+}
+.seg button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.filter-pills::-webkit-scrollbar { display: none; }
+.fpill {
+  flex: none;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 99px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fpill[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.spot-day-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.spot-day-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+.spot-day-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--c, var(--accent));
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.spot-day-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.spot-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.spot-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.spot-head .stop-art {
+  width: 60px;
+  height: 60px;
+}
+.spot-names { flex: 1; min-width: 0; }
+.spot-names h4 { font-size: 17px; font-weight: 800; line-height: 1.3; margin: 0; }
+.spot-en {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.spot-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.spot-meta div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.spot-meta dt { font-size: 11px; font-weight: 700; color: var(--muted); }
+.spot-meta dd { font-size: 13px; font-weight: 500; word-break: keep-all; }
+.spot-desc { font-size: 14px; line-height: 1.6; word-break: keep-all; }
+.spot-tip {
+  background: var(--accent-soft);
+  color: var(--fg);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.spot-tip b { color: var(--accent); }
+
+.info-list h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.info-list ul { display: flex; flex-direction: column; gap: 7px; }
+.info-list li { padding-left: 14px; position: relative; font-size: 14px; }
+.info-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .7em;
+  width: 6px;
+  height: 2px;
+  background: var(--accent);
+}
+.src { font-size: 12px; color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; }
+
+/* 하단 고정 네비게이션 (3개 탭: 일정, 준비물, 정보) */
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tabs .wrap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 8px 4px 7px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  border-top: 3px solid transparent;
+  margin-top: -1px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn svg { width: 20px; height: 20px; margin-bottom: 1px; }
+.tab-btn[aria-current="page"] {
+  color: var(--accent);
+  border-top-color: var(--accent);
+  font-weight: 700;
+}
+.tab-btn .ti { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .1em; opacity: .8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar i { transition: width .25s ease; }
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 보딩패스 스타일 헤더 -->
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-top">
+      <span class="route-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        PUS → SIN · SINGAPORE
+      </span>
+      <div class="sign-right">
+        <span class="dday-badge" id="dday" aria-label="출발까지 남은 일수">D-</span>
+        <button type="button" class="sign-edit-btn" id="trip-edit-btn" aria-expanded="false" aria-controls="trip-edit">정보 수정</button>
+      </div>
+    </div>
+
+    <h1>싱가포르 가족여행</h1>
+
+    <div class="sign-meta">
+      <p class="dates" id="dates">2027.1.21 목 – 1.25 월 · 3박 5일</p>
+      <div class="meta-chips">
+        <span class="meta-chip">시차 -1시간</span>
+        <span class="meta-chip">통화 SGD</span>
+      </div>
+    </div>
+
+    <div class="trip-pass">
+      <div class="pass-flights">
+        <div class="pass-item">
+          <span class="pass-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></svg>
+            가는 편
+          </span>
+          <p class="pass-val" id="v-out"></p>
+        </div>
+        <div class="pass-item">
+          <span class="pass-tag ret">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z"/></svg>
+            오는 편
+          </span>
+          <p class="pass-val" id="v-back"></p>
+        </div>
+      </div>
+
+      <div class="pass-stay">
+        <div class="pass-item">
+          <span class="pass-tag stay">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+            숙소
+          </span>
+          <p class="pass-val" id="v-hotel"></p>
+        </div>
+        <span class="pass-tz">시각은 모두 현지 시각 기준</span>
+      </div>
+
+      <div class="trip-edit" id="trip-edit" hidden>
+        <div class="grid2">
+          <div class="field"><label for="f-out">가는 편</label><input class="in" id="f-out" type="text" placeholder="항공편, 출발 시각"></div>
+          <div class="field"><label for="f-back">오는 편</label><input class="in" id="f-back" type="text" placeholder="항공편, 출발 시각"></div>
+        </div>
+        <div class="field"><label for="hotel">숙소 이름과 주소</label><input class="in" id="hotel" type="text" placeholder="호텔 이름, 주소"></div>
+      </div>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true">
+    <i style="background:var(--l1)"></i>
+    <i style="background:var(--l2)"></i>
+    <i style="background:var(--l3)"></i>
+    <i style="background:var(--l4)"></i>
+    <i style="background:var(--l5)"></i>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <!-- 1. 일정 패널 -->
+  <section class="panel" id="panel-plan">
+    <div>
+      <p class="note" style="margin-bottom:8px">날짜를 눌러 동선을 확인하고, 다녀온 곳은 왼쪽 동그라미를 눌러 체크하세요.</p>
+      <div class="days" id="days"></div>
+    </div>
+    <div id="day-detail"></div>
+  </section>
+
+  <!-- 2. 준비물 패널 -->
+  <section class="panel" id="panel-pack" hidden>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <h2 class="h">여행 준비물 체크리스트</h2>
+        <span id="pack-count" class="kicker"></span>
+      </div>
+      <div class="bar"><i id="pack-bar"></i></div>
+    </div>
+    <div id="pack-groups" class="panel"></div>
+    <form class="card" id="pack-form">
+      <label class="h" for="pack-new" style="display:block;margin-bottom:8px">준비물 직접 추가</label>
+      <div class="addrow">
+        <input class="in" id="pack-new" type="text" placeholder="예: 아이 물놀이 튜브, 멀미약">
+        <button class="btn" type="submit">추가</button>
+      </div>
+    </form>
+    <button type="button" class="btn ghost" id="pack-reset">체크 모두 해제</button>
+  </section>
+
+  <!-- 3. 정보 패널 (일정별 관광지 가이드 + 필수 여행정보) -->
+  <section class="panel" id="panel-info" hidden>
+    <div class="seg" role="group" aria-label="정보 분류">
+      <button type="button" id="sub-spots" aria-pressed="true">일정별 관광지 가이드</button>
+      <button type="button" id="sub-basic" aria-pressed="false">입국 · 날씨 · 교통</button>
+    </div>
+
+    <!-- 서브뷰 A: 일정별 관광지 가이드 -->
+    <div id="info-spots" class="panel">
+      <div class="filter-pills" id="spot-filters" aria-label="일차별 필터"></div>
+      <div id="spot-list" class="panel"></div>
+    </div>
+
+    <!-- 서브뷰 B: 필수 여행 정보 -->
+    <div id="info-basic" class="panel info-list" hidden>
+      <div class="card">
+        <h3>입국 전에 꼭 할 일: SG Arrival Card</h3>
+        <ul>
+          <li>싱가포르에 입국하는 모든 여행자가 제출해야 해요. 경유만 하고 입국하지 않는 경우는 제외예요.</li>
+          <li>도착일을 포함해 3일 전부터 제출할 수 있어요. ICA 웹사이트 또는 MyICA 앱에서 무료로 합니다.</li>
+          <li>이번 여행은 1월 19일부터 21일 사이에 제출하면 돼요.</li>
+          <li>수수료를 받는 대행 업체는 ICA와 관계가 없어요.</li>
+          <li>제출하지 않으면 입국이 거부될 수 있어요.</li>
+        </ul>
+        <p class="src"><a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card" target="_blank" rel="noopener">ICA 안내</a> · <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener">제출 페이지</a></p>
+      </div>
+      <div class="card">
+        <h3>비자와 여권</h3>
+        <ul>
+          <li>대한민국 여권은 관광이나 사업 방문에 비자가 필요 없어요. 최대 90일까지예요.</li>
+          <li>실제로 허용되는 체류 기간은 입국심사관이 정하고, 보통 14일에서 30일이라고 대사관이 안내해요.</li>
+          <li>여권 유효기간은 입국일 기준 6개월 이상을 권장해요. 출발 전에 여권 만료일을 꼭 확인하세요.</li>
+        </ul>
+        <p class="src"><a href="https://seoul.mfa.gov.sg/consular-services/visa-information/" target="_blank" rel="noopener">싱가포르 주한 대사관 비자 안내</a></p>
+      </div>
+      <div class="card">
+        <h3>1월 날씨</h3>
+        <ul>
+          <li>1991~2020년 평균으로 낮 최고 약 30.6도, 밤 최저 약 24.3도예요.</li>
+          <li>1월 강수량은 평균 약 222mm, 비 오는 날은 약 13일이에요. 북동 몬순철에 해당해요.</li>
+          <li>비는 주로 오후 소나기로 와요. 야외 일정은 오전에 두고 접이식 우산을 챙기세요.</li>
+        </ul>
+        <p class="src"><a href="https://www.nea.gov.sg/media/news/advisories/index/mostly-afternoon-thundery-showers-in-the-first-fortnight-of-january-2026" target="_blank" rel="noopener">싱가포르 기상청(NEA)</a></p>
+      </div>
+      <div class="card">
+        <h3>교통과 이동: MRT · 버스 · 그랩</h3>
+        <ul>
+          <li>MRT와 버스는 별도 교통카드 없이 해외 결제가 되는 컨택리스 신용·체크카드(트래블월렛 등)를 개찰구에 바로 태그해 탈 수 있어요. 1인당 카드 1장이 필요해요.</li>
+          <li>버스 탈 때와 내릴 때 모두 카드를 찍어야 기본요금만 빠져요.</li>
+          <li>가족 이동이나 밤 시간, 짐이 많을 때는 그랩(Grab) 앱이 편해요. 한국에서 미리 앱을 설치하고 결제 카드를 등록해 두면 좋아요.</li>
+          <li>요크 호텔에서 가장 가까운 역은 오차드역(NS22·TE14)이에요. 두 노선(빨간선·갈색선)이 만나 주요 관광지로 환승 없이 가기 좋아요.</li>
+        </ul>
+        <div class="line-legend" aria-label="MRT 노선 색상 안내">
+          <span class="mline" style="--lc:var(--l1)">NS 남북선</span>
+          <span class="mline" style="--lc:var(--l2)">EW 동서선</span>
+          <span class="mline" style="--lc:var(--l3)">CC 서클선</span>
+          <span class="mline" style="--lc:var(--l4)">DT 다운타운선</span>
+          <span class="mline" style="--lc:var(--l5)">NE 동북선</span>
+          <span class="mline" style="--lc:var(--l6)">TE 톰슨선</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>전기와 시차, 돈</h3>
+        <ul>
+          <li>콘센트는 Type G(영국식 3핀), 전압 230V, 주파수 50Hz예요. 한국 플러그는 어댑터가 필요해요.</li>
+          <li>기기 라벨에 100–240V가 적혀 있으면 어댑터만으로 쓸 수 있어요.</li>
+          <li>시차는 한국보다 1시간 느려요. 통화는 싱가포르 달러(SGD)예요.</li>
+        </ul>
+        <p class="src"><a href="https://www.airasia.com/blog/singapore/singapore-travel-plug-adapter-guide/" target="_blank" rel="noopener">플러그 안내</a></p>
+      </div>
+      <div class="card">
+        <h3>세관: 가져가면 안 되는 것</h3>
+        <ul>
+          <li>전자담배는 싱가포르에서 불법이에요. 갖고 있다면 입국할 때 신고해야 하고, 신고하지 않으면 벌금이나 조사를 받을 수 있어요. 가져가지 않는 편이 가장 안전해요.</li>
+          <li>담배는 면세 한도가 없고 모두 세금이 붙어요.</li>
+          <li>주류는 만 18세 이상이고 직전 48시간 이상 싱가포르 밖에 있었다면 면세 혜택이 있어요. 예를 들어 술 1L와 와인 1L 조합, 또는 와인 2L까지예요.</li>
+        </ul>
+        <p class="src"><a href="https://www.ica.gov.sg/about-ica/news-and-publications/media-room/enhanced-checks-against-smuggling-of-e-vaporisers-across-all-checkpoints" target="_blank" rel="noopener">ICA 전자담배 안내</a> · <a href="https://www.customs.gov.sg/travellerrelief" target="_blank" rel="noopener">싱가포르 관세청</a></p>
+      </div>
+      <p class="note">규정과 운영 시간은 바뀔 수 있으니 출발 전에 공식 안내를 한 번 더 확인하세요.</p>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- 하단 고정 네비게이션 (버튼 방식으로 클릭/터치 100% 동작 보장) -->
+<nav class="tabs" aria-label="주요 메뉴">
+  <div class="wrap">
+    <button type="button" class="tab-btn" id="tab-plan" data-tab="plan" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+      <span>일정</span>
+      <span class="ti">PLAN</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-pack" data-tab="pack" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>준비물</span>
+      <span class="ti">PACK</span>
+    </button>
+    <button type="button" class="tab-btn" id="tab-info" data-tab="info" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span>정보</span>
+      <span class="ti">INFO</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  var KEY = 'sg-trip-v1';
+  var TABS = ['plan', 'pack', 'info'];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var LINE_META = {
+    NS: { label: 'NS 남북선', c: 'var(--l1)' },
+    EW: { label: 'EW 동서선', c: 'var(--l2)' },
+    CC: { label: 'CC 서클선', c: 'var(--l3)' },
+    DT: { label: 'DT 다운타운선', c: 'var(--l4)' },
+    NE: { label: 'NE 동북선', c: 'var(--l5)' },
+    TE: { label: 'TE 톰슨선', c: 'var(--l6)' }
+  };
+
+  /* 각 일정과 관광지에 들어가는 맞춤형 인라인 SVG 미니 일러스트 */
+  var ILLUST = {
+    doc: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E3F4F1"/><rect x="14" y="11" width="28" height="38" rx="5" fill="#0F4C5C"/><rect x="18" y="16" width="20" height="4" rx="2" fill="#84DDD5"/><circle cx="28" cy="30" r="6" stroke="#84DDD5" stroke-width="2"/><path d="M22 30h12M28 24v12" stroke="#84DDD5" stroke-width="1.5"/><circle cx="44" cy="44" r="11" fill="#17A589"/><path d="M39 44l3.5 3.5L49.5 40" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    flight: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#DCEFFD"/><circle cx="48" cy="15" r="7" fill="#FFD166"/><path d="M8 46c4-4 10-4 14 0 3-2 7-2 10 0 4-3 10-3 14 0h10v18H8V46z" fill="#B8DDFB"/><path d="M16 36l32-13-11 21-6-5-7 5 1-8-9 0z" fill="#1B5E99"/><path d="M25 36l23-13-17 16-6-3z" fill="#4BA3E3"/></svg>',
+    airport: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E6F1FA"/><path d="M10 46c6-12 38-12 44 0v8H10v-8z" fill="#2A6F97"/><rect x="28" y="18" width="8" height="24" fill="#61A5C2"/><path d="M22 18h20l-2-7H24l-2 7z" fill="#0F4C5C"/><rect x="25" y="13" width="14" height="3" rx="1.5" fill="#9EE8E0"/><rect x="16" y="45" width="32" height="4" rx="2" fill="#A9D6E5"/></svg>',
+    hotel: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E9EEF6"/><rect x="14" y="14" width="30" height="40" rx="3" fill="#2B4C7E"/><rect x="19" y="20" width="5" height="5" rx="1" fill="#FFE082"/><rect x="27" y="20" width="5" height="5" rx="1" fill="#FFE082"/><rect x="35" y="20" width="5" height="5" rx="1" fill="#FFE082"/><rect x="19" y="29" width="5" height="5" rx="1" fill="#90CAF9"/><rect x="27" y="29" width="5" height="5" rx="1" fill="#FFE082"/><rect x="35" y="29" width="5" height="5" rx="1" fill="#90CAF9"/><rect x="25" y="42" width="8" height="12" rx="1.5" fill="#FFD166"/><path d="M50 54V38" stroke="#6D4C41" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="34" r="7" fill="#2E9E6B"/></svg>',
+    mrt: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E5F3F0"/><rect x="15" y="12" width="34" height="34" rx="8" fill="#0A6C68"/><rect x="20" y="18" width="24" height="13" rx="3" fill="#D5F2EE"/><circle cx="23" cy="38" r="3" fill="#FFD166"/><circle cx="41" cy="38" r="3" fill="#FFD166"/><path d="M22 46l-5 8M42 46l5 8M18 52h28" stroke="#54666B" stroke-width="3" stroke-linecap="round"/></svg>',
+    merlion: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#D9F0F7"/><path d="M0 46c8-3 16 3 24 0s16 3 24 0 12 2 16 0v18H0V46z" fill="#219EBC"/><path d="M22 48c0-10 3-18 6-24 2-4 7-5 10-2 2 2 1 6-2 7 3 1 5 4 4 8-1 4-4 7-4 11H22z" fill="#FFFFFF"/><circle cx="33" cy="23" r="1.5" fill="#12262B"/><path d="M36 25c8 0 14 6 16 17" stroke="#56CFE1" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/></svg>',
+    mbs: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FDE6D2"/><circle cx="50" cy="14" r="7" fill="#F4A261"/><path d="M14 54l4-29h6l-3 29h-7zM28 54l3-29h6l-2 29h-7zM42 54l2-29h6l-1 29h-7z" fill="#264653"/><path d="M9 22c14-3 34-4 47 1-2 4-7 5-14 5H15c-4 0-6-2-6-6z" fill="#0A6C68"/><rect x="0" y="52" width="64" height="12" fill="#2A9D8F"/></svg>',
+    supertree: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#181F3A"/><circle cx="14" cy="12" r="1.5" fill="#FFF3B0"/><circle cx="50" cy="10" r="1.5" fill="#FFF3B0"/><circle cx="34" cy="8" r="1.2" fill="#FFF3B0"/><path d="M32 54V26M22 25c6 3 14 3 20 0M18 22c9 4 19 4 28 0" stroke="#C77DFF" stroke-width="3" stroke-linecap="round"/><path d="M15 54V36M9 35c4 2 8 2 12 0" stroke="#4CC3B8" stroke-width="2.5" stroke-linecap="round"/><path d="M49 54V36M43 35c4 2 8 2 12 0" stroke="#FF6B9D" stroke-width="2.5" stroke-linecap="round"/><rect y="52" width="64" height="12" fill="#0F3D3E"/></svg>',
+    food: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FFF1E0"/><path d="M14 34h36c0 11-8 18-18 18s-18-7-18-18z" fill="#E76F51"/><rect x="22" y="50" width="20" height="4" rx="2" fill="#B5482E"/><path d="M18 33c3-6 25-6 28 0" fill="#F4A261"/><path d="M24 22c0-3 2-4 2-7M32 20c0-3 2-4 2-7M40 22c0-3 2-4 2-7" stroke="#E76F51" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    taxi: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#1C2D40"/><circle cx="49" cy="15" r="6" fill="#FFE082"/><rect x="25" y="23" width="14" height="5" rx="2" fill="#FFD166"/><path d="M14 38l4-10h28l4 10v10H14V38z" fill="#F4A261"/><rect x="20" y="30" width="24" height="7" rx="2" fill="#B8DDFB"/><circle cx="21" cy="48" r="5" fill="#111827"/><circle cx="43" cy="48" r="5" fill="#111827"/><circle cx="21" cy="48" r="2" fill="#D1D5DB"/><circle cx="43" cy="48" r="2" fill="#D1D5DB"/></svg>',
+    beach: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#D8F3FA"/><circle cx="47" cy="16" r="7" fill="#FFB703"/><path d="M0 40c10-3 22 3 32 0s22 3 32 0v24H0V40z" fill="#219EBC"/><path d="M0 48c16-4 32-2 64 4v12H0V48z" fill="#F4D399"/><path d="M18 50c1-11 4-19 9-25" stroke="#8D5524" stroke-width="3.5" stroke-linecap="round"/><path d="M27 25c-8-4-15-1-17 4 6-1 11 0 17-4zM27 25c7-5 14-3 17 2-6 0-11 0-17-2zM27 25c-2-7 3-12 8-12-2 4-4 8-8 12z" fill="#2A9D8F"/></svg>',
+    temple: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FCEAE8"/><path d="M10 26l22-13 22 13H10z" fill="#C92A2A"/><path d="M14 35l18-9 18 9H14z" fill="#E03131"/><rect x="18" y="35" width="28" height="19" fill="#FFF3D6"/><rect x="27" y="42" width="10" height="12" rx="5" fill="#A61E1E"/><rect x="12" y="52" width="40" height="4" rx="2" fill="#E8920A"/></svg>',
+    cruise: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#1B2A4A"/><circle cx="48" cy="14" r="5" fill="#FFE082"/><rect x="10" y="24" width="12" height="16" rx="1" fill="#F4A261"/><rect x="24" y="20" width="12" height="20" rx="1" fill="#E76F51"/><rect x="38" y="25" width="14" height="15" rx="1" fill="#2A9D8F"/><path d="M14 42h36l-4 9H18l-4-9z" fill="#FFFFFF"/><path d="M22 37h20v5H22v-5z" fill="#E9C46A"/><path d="M0 50c8-3 16 3 24 0s16 3 24 0 12 2 16 0v14H0V50z" fill="#219EBC"/></svg>',
+    pool: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#DFF5FA"/><circle cx="48" cy="15" r="7" fill="#FFB703"/><rect x="6" y="34" width="52" height="24" rx="6" fill="#00A8CC"/><path d="M12 43c4-2 8 2 12 0s8 2 12 0 8 2 12 0M12 51c4-2 8 2 12 0s8 2 12 0 8 2 12 0" stroke="#A8ECFA" stroke-width="2.5" stroke-linecap="round"/><path d="M22 38V24a4 4 0 0 1 8 0v14M22 29h8M22 34h8" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    mosque: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E8F3EE"/><path d="M20 33c0-10 6-16 12-19 6 3 12 9 12 19H20z" fill="#E9B44C"/><rect x="14" y="33" width="36" height="21" rx="2" fill="#FFFFFF"/><path d="M27 54V43a5 5 0 0 1 10 0v11H27z" fill="#0A6C68"/><rect x="11" y="24" width="5" height="30" rx="2" fill="#D4A373"/><rect x="48" y="24" width="5" height="30" rx="2" fill="#D4A373"/><circle cx="32" cy="12" r="2.2" fill="#E9B44C"/></svg>',
+    street: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#FDF2E9"/><rect x="8" y="20" width="16" height="34" fill="#F4A261"/><rect x="24" y="16" width="16" height="38" fill="#4CC3B8"/><rect x="40" y="22" width="16" height="32" fill="#E76F51"/><rect x="12" y="26" width="8" height="9" rx="4" fill="#FFF8E7"/><rect x="28" y="23" width="8" height="9" rx="4" fill="#FFF8E7"/><rect x="44" y="28" width="8" height="9" rx="4" fill="#FFF8E7"/><rect x="13" y="42" width="6" height="12" fill="#7F4F24"/><rect x="29" y="42" width="6" height="12" fill="#0F4C5C"/><rect x="45" y="42" width="6" height="12" fill="#7F1D1D"/></svg>',
+    garden: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E6F5EA"/><path d="M16 52c0-18 10-28 24-30-2 16-10 26-24 30z" fill="#2D936C"/><path d="M48 52c0-15-8-24-20-26 2 14 8 22 20 26z" fill="#52B788"/><circle cx="32" cy="24" r="6" fill="#FF758F"/><circle cx="24" cy="28" r="5" fill="#FF8FA3"/><circle cx="40" cy="28" r="5" fill="#FF8FA3"/><circle cx="32" cy="26" r="3" fill="#FFD166"/></svg>',
+    shop: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#F3ECFA"/><path d="M22 24v-4a6 6 0 0 1 12 0v4" stroke="#7B2CBF" stroke-width="3" stroke-linecap="round"/><rect x="14" y="24" width="28" height="28" rx="5" fill="#9D4EDD"/><path d="M36 30v-3a5 5 0 0 1 10 0v3" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round"/><rect x="30" y="30" width="22" height="22" rx="4" fill="#F4A261"/><circle cx="22" cy="34" r="2" fill="#fff"/><circle cx="34" cy="34" r="2" fill="#fff"/></svg>',
+    jewel: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#E0F4F5"/><path d="M8 46c0-18 10-30 24-30s24 12 24 30H8z" fill="#BDE0FE" stroke="#0A6C68" stroke-width="2.5"/><path d="M26 16h12l-3 30h-6l-3-30z" fill="#38BDF8"/><path d="M12 46c4-6 10-7 14 0M38 46c4-6 10-7 14 0" fill="#2A9D8F"/><rect x="8" y="46" width="48" height="6" rx="3" fill="#0F4C5C"/></svg>',
+    home: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" fill="#EDF4F2"/><path d="M10 32L32 14l22 18" stroke="#0A6C68" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 30v22h32V30" fill="#FFFFFF" stroke="#0A6C68" stroke-width="2.5"/><rect x="27" y="38" width="10" height="14" rx="2" fill="#F4A261"/><rect x="21" y="33" width="6" height="6" rx="1" fill="#FFE082"/><rect x="37" y="33" width="6" height="6" rx="1" fill="#FFE082"/></svg>'
+  };
+
+  /* 일정 데이터 (그림 art + 핵심 태그 tag + 상세 설명 d + 이동 정보 transit) */
+  var DAYS = [
+    { title: '도착, 마리나 베이', stops: [
+      { t: '출발 전 1/19~1/21', tag: '사전 필수', art: 'doc', n: 'SG Arrival Card 제출', d: '도착일 포함 3일 전부터 무료로 제출하는 전자 입국신고서예요. 가족 전원 미리 등록해 두면 창이공항에서 여권만 스캔하고 빠르게 통과할 수 있어요.' },
+      { t: '07:45', tag: '항공 출발', art: 'flight', n: '김해공항 출발 (싱가포르항공)', d: '국제선은 출발 2시간 전 도착을 권장해요. 약 6시간 50분 비행 후 시차(-1시간)를 적용해 오후 1시 35분에 도착합니다.' },
+      { t: '13:35 현지 시각', tag: '입국', art: 'airport', n: '창이공항 도착, 입국 심사', d: 'SG Arrival Card를 미리 냈다면 자동 입국심사대에서 여권을 스캔해 신속하게 입국해요. 짐을 찾고 로밍/eSIM을 켜세요.' },
+      { t: '15:30경', tag: '체크인', art: 'hotel', n: '싱가포르 요크 호텔 체크인', d: '오차드 로드 인근의 조용한 가족 친화 호텔이에요. 체크인 후 짐을 풀고 가벼운 여름옷으로 갈아입어요(오차드역 도보 10분).',
+        transit: {
+          mode: '택시·그랩 추천', time: '약 25~30분',
+          steps: [
+            '입국장 밖 택시 승강장(Taxi Stand) 또는 그랩(Grab) 픽업존에서 탑승해요.',
+            '목적지: York Hotel Singapore (21 Mount Elizabeth)',
+            '요금은 공항 할증 포함 대략 25~35 SGD 수준이에요(시간대별 변동).'
+          ],
+          alt: 'MRT 이용 시(약 55분): 창이공항(CG2) → 타나메라(EW4) 환승 → 시티홀(EW13/NS25) 환승 → 오차드(NS22) 하차 후 도보 10분. 캐리어가 있어 택시를 권해요.',
+          from: 'Changi Airport Singapore', to: 'York Hotel Singapore', gmode: 'driving'
+        }
+      },
+      { t: '16:30', tag: 'MRT 이동', art: 'mrt', n: '호텔 출발, MRT로 래플스 플레이스 이동', d: '요크 호텔에서 오차드역까지 걸어간 뒤 빨간선(남북선)을 타고 환승 없이 도심 중심부로 이동해요.',
+        transit: {
+          mode: 'MRT 직통', lines: ['NS'], time: '약 25분',
+          steps: [
+            '호텔에서 오차드역(NS22)까지 도보 약 10분 (럭키플라자·아이온 오차드 방면).',
+            'NS 남북선(Marina South Pier 방면) 4정거장 탑승 → 래플스 플레이스역(NS26) 하차.',
+            'Exit H 출구로 나와 싱가포르 강·풀러턴 호텔 방향으로 도보 약 5~7분 걸으면 머라이언 파크예요.'
+          ],
+          alt: '택시·그랩 이용 시 호텔 로비에서 약 10~15분 걸려요.',
+          from: 'York Hotel Singapore', to: 'Merlion Park Singapore', gmode: 'transit'
+        }
+      },
+      { t: '17:00', tag: '명소 · 무료', art: 'merlion', n: '머라이언 파크', d: '사자 머리와 물고기 몸을 한 싱가포르의 상징이에요. 마리나 베이 샌즈를 배경으로 가족 인증샷을 찍기 가장 좋은 곳이라 평일 오후에 방문해요.' },
+      { t: '17:45', tag: '해안 산책', art: 'mrt', n: '마리나 베이 샌즈로 이동', d: '해 질 녘 바닷바람을 맞으며 마리나 베이 해안 산책로를 따라 마리나 베이 샌즈로 천천히 걸어가요.',
+        transit: {
+          mode: '도보 추천', time: '약 18~20분',
+          steps: [
+            '원 풀러턴 옆 에스플러네이드 다리(Jubilee Bridge)를 건너 헬릭스 브리지 쪽으로 걷거나, 베이 남쪽 워터프런트 산책로를 따라 걸어요.',
+            '마리나 베이 샌즈 스카이파크 전망대 매표소·입구는 호텔 타워 3 바깥쪽 지하(B1)에 있어요.'
+          ],
+          alt: '비 오거나 다리가 아프면 택시·그랩 약 6분. MRT는 래플스 플레이스→마리나베이 환승→베이프런트(CE1)라 걷는 거리와 비슷해요.',
+          from: 'Merlion Park Singapore', to: 'Marina Bay Sands SkyPark Observation Deck', gmode: 'walking'
+        }
+      },
+      { t: '18:15경', tag: '전망대', art: 'mbs', n: '마리나 베이 샌즈 스카이파크 전망대', d: '56층 높이에서 마리나 베이와 가든스 바이 더 베이를 한눈에 내려다봐요. 1월 일몰(오후 7시 10분경)에 맞춰 올라가면 노을과 야경을 한 번에 감상할 수 있어요.' },
+      { t: '19:15경', tag: '저녁 식사', art: 'food', n: '저녁 식사 (마리나 베이 샌즈)', d: '더 숍스 지하 2층의 대형 푸드코트(라사푸라 마스터즈)나 취향에 맞는 레스토랑에서 시원하게 저녁을 먹어요.' },
+      { t: '20:30', tag: '육교 이동', art: 'garden', n: '가든스 바이 더 베이 슈퍼트리 그로브로 이동', d: '마리나 베이 샌즈 호텔 내부 6층 연결 육교(라이언스 브리지)를 건너면 야경이 아름다운 슈퍼트리 정원으로 바로 이어져요.',
+        transit: {
+          mode: '도보', time: '약 10~15분',
+          steps: [
+            '마리나 베이 샌즈 호텔 로비(타워 1~3)에서 에스컬레이터로 6층 연결 통로로 올라가요.',
+            '라이언스 브리지(Lions Bridge) 육교를 건너면 가든스 바이 더 베이로 바로 연결돼요.',
+            'Supertree Grove 표지판을 따라 내려가면 공연장 잔디밭에 도착해요.'
+          ],
+          from: 'Marina Bay Sands Singapore', to: 'Supertree Grove Gardens by the Bay', gmode: 'walking'
+        }
+      },
+      { t: '20:45', tag: '야경 쇼 · 무료', art: 'supertree', n: '슈퍼트리쇼 가든 랩소디 관람', d: '거대한 인공 나무들이 음악에 맞춰 화려하게 빛나는 15분 무료 라이트쇼예요. 잔디밭에 돗자리나 벤치에 앉아 올려다보면 장관이에요.' },
+      { t: '21:30경', tag: '복귀', art: 'taxi', n: '택시로 호텔 복귀', d: '비행과 첫날 일정을 마치고 편안하게 택시나 그랩을 타고 요크 호텔로 돌아와 푹 쉬어요.',
+        transit: {
+          mode: '택시·그랩 추천', time: '약 15~20분',
+          steps: [
+            '공연 직후 인파가 몰리므로 가든스 바이 더 베이 메인 입구(Pick-up Point)나 마리나 베이 샌즈 호텔 로비로 나와 호출해요.',
+            '목적지: York Hotel Singapore'
+          ],
+          alt: 'MRT 이용 시(약 35분): 가든스 바이 더 베이역(TE22)까지 도보 12분 → TE 톰슨선(Woodlands North 방면) 환승 없이 7정거장 → 오차드역(TE14) 하차 후 도보 10분.',
+          from: 'Supertree Grove Singapore', to: 'York Hotel Singapore', gmode: 'driving'
+        }
+      }
+    ], tip: { l: '알아 두기', x: '1일차는 마리나 베이 한 지역에서 머라이언 파크, 전망대, 저녁, 슈퍼트리쇼를 이어서 해요. 일정이 빡빡하면 전망대를 빼고 7시 45분 공연을 보세요.' } },
+
+    { title: '센토사 잠깐, 차이나타운, 클락키', stops: [
+      { t: '09:45', tag: 'MRT 이동', art: 'mrt', n: '호텔 출발, MRT로 하버프런트 이동', d: '오전의 선선한 시간에 센토사 섬으로 출발해요. 비보시티 쇼핑몰이 하버프런트역과 바로 연결돼 있어요.',
+        transit: {
+          mode: 'MRT 1회 환승', lines: ['TE', 'NE'], time: '약 25~30분',
+          steps: [
+            '호텔에서 오차드역(TE14)까지 도보 약 10분.',
+            'TE 톰슨선(Bayshore 방면) 3정거장 → 아우트램 파크역(TE17/NE3) 하차.',
+            'NE 동북선(HarbourFront 방면) 환승 1정거장 → 하버프런트역(NE1) 하차, Exit E로 비보시티 직결.'
+          ],
+          alt: '택시·그랩 이용 시 약 15분. 오차드 로드 정류장에서 직통 버스 143번을 타면 약 30분 걸려요.',
+          from: 'York Hotel Singapore', to: 'VivoCity Singapore', gmode: 'transit'
+        }
+      },
+      { t: '10:15', tag: '모노레일', art: 'mrt', n: '비보시티에서 센토사 모노레일 탑승', d: '비보시티 3층에서 센토사 익스프레스를 타고 바다를 건너 종점인 비치 스테이션까지 이동해요.',
+        transit: {
+          mode: '모노레일', time: '약 15분',
+          steps: [
+            '비보시티 3층 Lobby L의 센토사 익스프레스(Sentosa Express) 승강장으로 이동해요.',
+            '컨택리스 카드를 개찰구에 태그(입도료 4 SGD, 섬에서 나올 때는 무료)하고 탑승해요.',
+            '3정거장째 종점인 비치 스테이션(Beach Station) 하차 → 도보 5분 또는 무료 비치 셔틀로 실로소 비치·센서리스케이프 이동.'
+          ],
+          from: 'VivoCity Singapore', to: 'Siloso Beach Sentosa', gmode: 'transit'
+        }
+      },
+      { t: '10:45', tag: '해변 · 산책', art: 'beach', n: '실로소 비치와 센서리스케이프 산책', d: '야자수가 늘어선 휴양지 분위기의 해변과 오감 테마 산책로 센서리스케이프를 가볍게 거닐며 사진을 남겨요.' },
+      { t: '12:30', tag: '점심 식사', art: 'food', n: '점심 (실로소 비치)', d: '바다가 보이는 실로소 비치 인근 캐주얼 식당이나 비치 스테이션 푸드스트리트에서 간단히 점심을 먹어요.' },
+      { t: '13:30', tag: 'MRT 이동', art: 'mrt', n: '센토사를 나와 MRT로 차이나타운 이동', d: '하버프런트역에서 보라선(NE)을 타면 차이나타운과 클락키가 한 노선으로 이어져 환승 없이 편하게 이동해요.',
+        transit: {
+          mode: '모노레일 + MRT', lines: ['NE'], time: '약 25~30분',
+          steps: [
+            '비치 스테이션에서 센토사 모노레일(무료)로 비보시티(하버프런트역)까지 나와요.',
+            '하버프런트역(NE1)에서 NE 동북선(Punggol Coast 방면) 2정거장 → 차이나타운역(NE4) 하차.',
+            'Exit A(파고다 거리 방면)로 나와 사우스 브리지 로드 따라 도보 약 7~8분 → 불아사 도착.'
+          ],
+          alt: '택시·그랩 이용 시 센토사 비치 스테이션에서 불아사까지 약 15분 걸려요.',
+          from: 'Beach Station Sentosa', to: 'Buddha Tooth Relic Temple Singapore', gmode: 'transit'
+        }
+      },
+      { t: '14:15', tag: '사원 · 무료', art: 'temple', n: '불아사(붓다 투스 렐릭 템플)', d: '붉은 당나라 양식의 웅장한 불교 사원이에요. 내부가 시원하고 3층 박물관·옥상 정원까지 볼거리가 많아요(단정한 복장 필요).' },
+      { t: '15:30', tag: '거리 구경', art: 'street', n: '파고다 거리 구경, 스리 마리암만 사원', d: '알록달록한 기념품 가게가 이어진 파고다 거리와 싱가포르에서 가장 오래된 힌두 사원 스리 마리암만 사원의 화려한 조각을 구경해요.',
+        transit: {
+          mode: '도보', time: '약 3~5분',
+          steps: [
+            '불아사에서 사우스 브리지 로드를 따라 북쪽으로 도보 약 3~4분이면 스리 마리암만 사원과 파고다 거리예요.',
+            '저녁 먹을 맥스웰 푸드센터는 다시 불아사 맞은편(도보 2분)에 있어요.'
+          ],
+          from: 'Buddha Tooth Relic Temple Singapore', to: 'Sri Mariamman Temple Singapore', gmode: 'walking'
+        }
+      },
+      { t: '16:45', tag: '휴식', art: 'food', n: '카페에서 잠깐 휴식', d: '더운 오후 시간에는 차이나타운의 카야 토스트 카페(야쿤 카야 토스트 본점 등)나 시원한 몰에서 잠시 다리를 쉬어요.' },
+      { t: '18:00', tag: '호커센터', art: 'food', n: '맥스웰 푸드센터 저녁', d: '치킨라이스(티안티안), 사탕수수 주스 등 합리적인 가격에 싱가포르 현지 음식을 다양하게 맛보는 대표 호커센터예요.' },
+      { t: '19:30', tag: 'MRT 이동', art: 'mrt', n: '클락키로 이동', d: '차이나타운역에서 클락키역까지 단 한 정거장이라 금방 도착해요.',
+        transit: {
+          mode: 'MRT 직통', lines: ['NE'], time: '약 15분',
+          steps: [
+            '맥스웰 푸드센터에서 차이나타운역(NE4)까지 도보 약 7~8분.',
+            'NE 동북선(Punggol Coast 방면) 1정거장 → 클락키역(NE5) 하차.',
+            'Exit C 또는 G로 나와 싱가포르 강변 방향으로 도보 약 5분이면 리버 크루즈 선착장이에요.'
+          ],
+          alt: '택시·그랩 이용 시 맥스웰에서 약 5~7분이면 바로 도착해요.',
+          from: 'Maxwell Food Centre Singapore', to: 'Clarke Quay River Cruise Jetty', gmode: 'transit'
+        }
+      },
+      { t: '20:00', tag: '야경 크루즈', art: 'cruise', n: '클락키에서 싱가포르 리버 크루즈', d: '전통 목선(범보트)을 타고 약 40분간 싱가포르 강을 따라 마리나 베이·머라이언·클락키의 반짝이는 야경을 감상해요.' },
+      { t: '20:45', tag: '야경 · 복귀', art: 'taxi', n: '클락키 야경 산책 후 호텔 복귀', d: '강변의 활기찬 분위기를 잠깐 즐긴 뒤 택시나 MRT로 요크 호텔에 돌아와요.',
+        transit: {
+          mode: '택시·그랩 또는 MRT', lines: ['NE', 'NS'], time: '택시 10분 / MRT 25분',
+          steps: [
+            '택시·그랩: 클락키 센트럴 또는 리버밸리 로드 승강장에서 요크 호텔까지 약 10분.',
+            'MRT: 클락키역(NE5, Punggol Coast 방면) 1정거장 → 도비갓역(NE6/NS24) 환승 → NS 남북선(Jurong East 방면) 2정거장 → 오차드역(NS22) 하차 후 도보 10분.'
+          ],
+          alt: '클락키역 Exit E 정류장에서 버스 124·143번을 타면 오차드 로드까지 환승 없이 약 15분 걸려요.',
+          from: 'Clarke Quay Singapore', to: 'York Hotel Singapore', gmode: 'transit'
+        }
+      }
+    ], tip: { l: '알아 두기', x: '센토사는 오전에만 다녀오고 낮부터는 차이나타운 쪽에서 이어서 움직여요. 비가 오면 불아사의 박물관 층처럼 실내에서 시간을 보내요.' } },
+
+    { title: '수영, 아랍 스트리트', stops: [
+      { t: '08:30~12:00', tag: '호텔 휴식', art: 'pool', n: '호텔 수영과 휴식', d: '여행 중반 피로를 푸는 여유로운 오전이에요. 요크 호텔 야외 수영장에서 물놀이를 즐기고 천천히 준비해요.' },
+      { t: '12:30', tag: '점심 식사', art: 'food', n: '점심 (오차드 인근)', d: '호텔 근처 오차드 로드 쇼핑몰 푸드코트나 식당에서 든든하게 점심을 먹어요.' },
+      { t: '13:30', tag: 'MRT 이동', art: 'mrt', n: 'MRT로 부기스역 이동', d: '시티홀역에서 바로 맞은편 승강장으로 환승해 이국적인 캄퐁 글램(부기스) 지역으로 이동해요.',
+        transit: {
+          mode: 'MRT 1회 환승', lines: ['NS', 'EW'], time: '약 25~30분',
+          steps: [
+            '오차드역(NS22)에서 NS 남북선(Marina South Pier 방면) 3정거장 → 시티홀역(NS25/EW13) 하차.',
+            '바로 맞은편 승강장에서 EW 동서선(Pasir Ris 방면) 1정거장 환승 → 부기스역(EW12) 하차.',
+            'Exit B로 나와 빅토리아 스트리트 → 아랍 스트리트 방향 도보 약 7~8분이면 술탄 모스크예요.'
+          ],
+          alt: '택시·그랩 이용 시 약 10~15분. 오차드 로드에서 버스 7·175번으로 부기스역 앞까지 환승 없이 갈 수도 있어요.',
+          from: 'York Hotel Singapore', to: 'Sultan Mosque Singapore', gmode: 'transit'
+        }
+      },
+      { t: '14:15', tag: '명소 · 무료', art: 'mosque', n: '술탄 모스크', d: '황금빛 대형 돔이 인상적인 싱가포르 최대 모스크예요. 토요일 오후 방문 시간에 맞춰 내부 관람을 해요(긴바지·소매 있는 옷 착용, 입구 무료 로브 대여 가능).' },
+      { t: '15:00', tag: '감성 골목', art: 'street', n: '아랍 스트리트, 핫지 레인, 부소라 스트리트', d: '화려한 벽화가 그려진 핫지 레인과 야자수가 늘어선 부소라 스트리트, 향수·직물 가게가 모인 아랍 스트리트를 걸으며 구경해요.',
+        transit: {
+          mode: '도보', time: '구역 내 2~5분',
+          steps: [
+            '술탄 모스크 정면이 부소라 스트리트, 바로 옆 골목이 아랍 스트리트와 핫지 레인이라 걸어서 천천히 둘러봐요.'
+          ],
+          from: 'Sultan Mosque Singapore', to: 'Haji Lane Singapore', gmode: 'walking'
+        }
+      },
+      { t: '17:00', tag: '기념품 쇼핑', art: 'shop', n: '부기스 쪽에서 기념품 쇼핑', d: '마그넷·열쇠고리·열대과일 간식 등을 저렴하게 살 수 있는 부기스 스트리트 시장과 쾌적한 부기스 정션 몰을 둘러봐요.',
+        transit: {
+          mode: '도보', time: '약 7~10분',
+          steps: [
+            '핫지 레인에서 빅토리아 스트리트를 건너면 부기스 스트리트 시장과 부기스 정션 쇼핑몰이 나와요.'
+          ],
+          from: 'Haji Lane Singapore', to: 'Bugis Street Singapore', gmode: 'walking'
+        }
+      },
+      { t: '18:30', tag: '저녁 식사', art: 'food', n: '저녁 식사 (아랍 스트리트·부기스)', d: '무르타박(잠잠)이나 중동식 케밥, 혹은 부기스 정션의 깔끔한 식당에서 저녁을 즐겨요.' },
+      { t: '20:00', tag: '복귀 · 짐 정리', art: 'hotel', n: '호텔 복귀와 휴식', d: '내일 오전 체크아웃과 밤 비행기에 대비해 오늘 저녁에 기념품과 짐을 미리 정리하고 푹 쉬어요.',
+        transit: {
+          mode: 'MRT 또는 택시·그랩', lines: ['EW', 'NS'], time: '택시 10분 / MRT 25분',
+          steps: [
+            'MRT: 부기스역(EW12, Tuas Link 방면) 1정거장 → 시티홀역(EW13/NS25) 환승 → NS 남북선(Jurong East 방면) 3정거장 → 오차드역(NS22) 하차 후 도보 10분.',
+            '택시·그랩: 부기스 정션 앞 픽업존에서 약 10~15분 (기념품 짐이 많으면 추천).'
+          ],
+          from: 'Bugis Junction Singapore', to: 'York Hotel Singapore', gmode: 'transit'
+        }
+      }
+    ], tip: { l: '알아 두기', x: '내일(1/24)은 밤 11시 25분 비행기예요. 기념품은 오늘 사 두면 마지막 날 짐이 가벼워요.' } },
+
+    { title: '리틀인디아, 에메랄드힐, 창이', stops: [
+      { t: '09:00', tag: '체크아웃', art: 'hotel', n: '짐 정리, 체크아웃, 짐 맡기기', d: '프런트에서 체크아웃 후 캐리어를 보관(Luggage Storage)하고 가벼운 차림으로 마지막 날 투어를 시작해요.' },
+      { t: '09:30', tag: '유네스코 식물원', art: 'garden', n: '싱가포르 보타닉 가든', d: '유네스코 세계문화유산으로 지정된 거대한 도심 열대 정원이에요. 오전에 남문으로 들어가 산책하고, 원하면 국립 난초 정원도 들러요.',
+        transit: {
+          mode: 'MRT 직통 또는 택시', lines: ['TE'], time: '택시 10분 / MRT 20분',
+          steps: [
+            'MRT(환승 없음): 오차드역(TE14)에서 TE 톰슨선(Woodlands North 방면) 2정거장 → 네이피어역(TE12) 하차, Exit 1이 남문(Tanglin Gate) 바로 앞이에요.',
+            '남문에서 북문(Bukit Timah Gate) 방향으로 걸으며 구경하면 바로 보타닉 가든역(DT9)으로 이어져 되돌아올 필요가 없어요.'
+          ],
+          alt: '택시·그랩 이용 시 호텔에서 남문 또는 난초 정원 가까운 갤럽 게이트까지 약 8~10분 걸려요.',
+          from: 'York Hotel Singapore', to: 'Singapore Botanic Gardens Tanglin Gate', gmode: 'transit'
+        }
+      },
+      { t: '11:00', tag: 'MRT 이동', art: 'mrt', n: 'MRT로 리틀인디아 이동', d: '보타닉 가든 북문 앞 역에서 파란선(DT)을 타고 단 3정거장이면 리틀인디아에 도착해요.',
+        transit: {
+          mode: 'MRT 직통', lines: ['DT'], time: '약 18~20분',
+          steps: [
+            '보타닉 가든 북문 앞 보타닉 가든역(DT9)에서 DT 다운타운선(Expo 방면) 3정거장 → 리틀인디아역(DT12) 하차 (열차 약 7분).',
+            'Exit E로 나와 세랑군 로드(Serangoon Rd)를 따라 도보 약 8~10분이면 스리 비라마칼리암만 사원이에요.'
+          ],
+          alt: '더우면 보타닉 가든에서 사원 앞까지 택시·그랩 약 12분 걸려요.',
+          from: 'Botanic Gardens MRT Station Singapore', to: 'Sri Veeramakaliamman Temple Singapore', gmode: 'transit'
+        }
+      },
+      { t: '11:20', tag: '힌두 사원', art: 'temple', n: '스리 비라마칼리암만 사원', d: '수백 개의 다채로운 힌두 신 조각이 입구를 장식한 사원이에요. 낮 12시에 잠시 문을 닫기 때문에 리틀인디아에서 가장 먼저 방문해요.' },
+      { t: '12:00', tag: '호커센터 점심', art: 'food', n: '텍카 센터에서 점심', d: '난·커리·비리야니·로티 프라타 등 정통 인도 요리를 착한 가격에 맛볼 수 있는 리틀인디아 대표 로컬 마켓이에요.',
+        transit: {
+          mode: '도보', time: '약 6분',
+          steps: [
+            '스리 비라마칼리암만 사원에서 세랑군 로드를 따라 남쪽(리틀인디아역 방면)으로 도보 약 6분 걸으면 텍카 센터예요.'
+          ],
+          from: 'Sri Veeramakaliamman Temple Singapore', to: 'Tekka Centre Singapore', gmode: 'walking'
+        }
+      },
+      { t: '13:00', tag: '로컬 쇼핑', art: 'shop', n: '리틀인디아 아케이드와 무스타파 센터 구경', d: '알록달록한 전통 상점 골목과 히말라야 립밤·카야잼·초콜릿 등 싱가포르 기념품 천국인 24시간 대형 마트 무스타파 센터를 구경해요.',
+        transit: {
+          mode: '도보', time: '총 12~15분',
+          steps: [
+            '텍카 센터에서 세랑군 로드 길만 건너면 리틀인디아 아케이드예요(도보 3분).',
+            '아케이드에서 세랑군 로드를 따라 북쪽으로 도보 약 8~10분 걸으면 24시간 쇼핑몰 무스타파 센터가 나와요.'
+          ],
+          from: 'Tekka Centre Singapore', to: 'Mustafa Centre Singapore', gmode: 'walking'
+        }
+      },
+      { t: '14:30', tag: 'MRT 이동', art: 'mrt', n: 'MRT로 오차드 쪽 이동', d: '도비갓역에서 빨간선으로 한 정거장 갈아타면 에메랄드힐 바로 앞 서머셋역에 도착해요.',
+        transit: {
+          mode: 'MRT 1회 환승', lines: ['NE', 'NS'], time: '약 20분',
+          steps: [
+            '무스타파 센터에서 패러 파크역(NE8, 도보 5분) 또는 리틀인디아역(NE7) 탑승 → NE 동북선(HarbourFront 방면) 1~2정거장 → 도비갓역(NE6/NS24) 하차.',
+            'NS 남북선(Jurong East 방면) 환승 1정거장 → 서머셋역(NS23) 하차.',
+            '서머셋역 Exit B로 나와 313@서머셋 맞은편 페라나칸 플레이스 옆길로 도보 3분이면 에메랄드힐 입구예요.'
+          ],
+          alt: '쇼핑 짐이 생겼다면 무스타파 센터에서 에메랄드힐까지 택시·그랩 약 10~12분 걸려요.',
+          from: 'Mustafa Centre Singapore', to: 'Emerald Hill Road Singapore', gmode: 'transit'
+        }
+      },
+      { t: '15:00', tag: '페라나칸 거리', art: 'street', n: '에메랄드힐 산책', d: '오차드 로드 한복판에 숨겨진 조용한 옛 페라나칸 주택가예요. 파스텔톤 샵하우스와 알록달록한 타일, 목조 회전문을 배경으로 예쁜 사진을 남겨요.' },
+      { t: '16:00', tag: '몰 쇼핑 · 휴식', art: 'shop', n: '오차드 로드 쇼핑', d: '아이온 오차드·다카시마야·파라곤 등 시원한 대형 쇼핑몰에서 남은 선물을 사고 커피를 마시며 쉬어요.' },
+      { t: '17:30', tag: '짐 찾기 · 저녁', art: 'hotel', n: '호텔에서 짐 찾기, 이른 저녁', d: '요크 호텔에 맡겨 둔 캐리어를 찾아 산 기념품을 차곡차곡 넣고, 공항으로 출발하기 전 이른 저녁을 먹어요.',
+        transit: {
+          mode: '도보', time: '약 10~12분',
+          steps: [
+            '에메랄드힐·파라곤 쪽에서 오차드 로드를 따라 서쪽으로 걷다가 마운트 엘리자베스 길로 올라가면 요크 호텔이에요.'
+          ],
+          from: 'Emerald Hill Road Singapore', to: 'York Hotel Singapore', gmode: 'walking'
+        }
+      },
+      { t: '19:30', tag: '공항 이동', art: 'jewel', n: '택시로 창이공항 이동, 주얼 창이 구경', d: '세계 최대 실내 폭포가 있는 복합 정원 몰 주얼 창이에서 마지막 여행을 즐겨요. 얼리 체크인이 가능하면 짐을 먼저 부치세요.',
+        transit: {
+          mode: '택시·그랩 추천', time: '약 25~30분',
+          steps: [
+            '호텔에서 맡긴 짐을 찾고 택시 또는 그랩 호출(큰 캐리어가 있어 MRT는 비추천).',
+            '싱가포르항공은 주로 제3터미널(T3) 또는 제2터미널(T2) 출발이에요. 출발 전 항공권 터미널을 확인해 기사님께 말씀하세요.',
+            '주얼 창이는 T1과 직결, T2·T3에서는 연결 다리(Link Bridge)로 도보 5~10분 거리예요.'
+          ],
+          alt: '주얼 창이 1층 얼리 체크인 카운터 이용 가능 여부를 확인하면 짐을 먼저 부치고 편하게 구경할 수 있어요.',
+          from: 'York Hotel Singapore', to: 'Jewel Changi Airport', gmode: 'driving'
+        }
+      },
+      { t: '20:00', tag: '폭포 라이트쇼', art: 'jewel', n: '레인 보텍스 라이트 앤 뮤직 쇼', d: '40m 높이 실내 폭포에 음악과 화려한 조명이 어우러지는 공연이에요(금~일 오후 8·9·10시, 무료 관람).' },
+      { t: '21:00경', tag: '출국 수속', art: 'airport', n: '출국 수속', d: '해당 터미널로 이동해 위탁 수하물을 부치고 출국 심사를 마쳐요. 게이트 진입 전 보안검색이 별도로 있으니 여유 있게 이동하세요.' },
+      { t: '23:25 현지 시각', tag: '귀국 비행', art: 'flight', n: '창이공항 출발 (싱가포르항공)', d: '아쉬운 싱가포르 여행을 뒤로하고 밤 비행기에 탑승해요. 기내에서 푹 자고 일어나면 김해에 도착합니다.' }
+    ], tip: { l: '알아 두기', x: '일요일은 장소가 많아요. 힘들면 오차드 로드 쇼핑을 줄이세요. 기념품과 액체류(카야잼 등 100ml 초과)는 반드시 위탁 수하물로 부치세요.' } },
+
+    { title: '김해 도착', stops: [
+      { t: '06:45', tag: '귀국 도착', art: 'airport', n: '김해공항 도착', d: '한국 시각 아침 6시 45분 도착 예정이에요. 입국 심사를 마치고 위탁 수하물을 챙겨 나옵니다.' },
+      { t: '도착 후', tag: '귀가 · 휴식', art: 'home', n: '귀가와 휴식', d: '밤 비행기로 피곤할 수 있으니 집에 돌아와 따뜻하게 씻고 푹 쉬며 싱가포르 가족여행의 추억을 정리해요.',
+        transit: {
+          mode: '귀가 이동', time: '이용 수단별 상이',
+          steps: [
+            '국제선 도착장 밖 승강장에서 공항 리무진·택시 또는 부산김해경전철(공항역)을 이용해요.',
+            '자차 주차 시 국제선 주차장 정산 후 출차해요.'
+          ]
+        }
+      }
+    ], tip: null }
+  ];
+  DAYS.forEach(function (d, i) { d.no = i + 1; d.date = new Date(2027, 0, 21 + i); });
+
+  /* 정보 탭: 일정별 관광지 상세 가이드 데이터 */
+  var SPOTS = [
+    {
+      day: 1, color: 'var(--l1)', dayTitle: '마리나 베이 (1/21 목)',
+      items: [
+        {
+          art: 'merlion', name: '머라이언 파크', en: 'Merlion Park',
+          hours: '24시간 상시 개방', fee: '무료', station: '래플스 플레이스역(NS26·EW14) 도보 7분',
+          desc: '사자의 머리와 물고기의 몸을 한 높이 8.6m의 머라이언 동상이 마리나 베이를 향해 물을 뿜는 싱가포르 최고의 랜드마크예요. 바로 뒤에 미니 머라이언 동상도 함께 있어요.',
+          tip: '오후 5시쯤 해가 조금 기울 때 가면 마리나 베이 샌즈를 배경으로 역광 없이 선명한 가족 사진을 찍기 좋아요.',
+          map: 'Merlion Park Singapore'
+        },
+        {
+          art: 'mbs', name: '마리나 베이 샌즈 스카이파크 전망대', en: 'Marina Bay Sands SkyPark Observation Deck',
+          hours: '09:00 – 23:00 (2027.1.1~ 기준)', fee: '오후 5~10시 성인 39 SGD / 가족(성인2·어린이2) 126 SGD', station: '베이프런트역(CE1·DT16) 연결',
+          desc: '세 개의 호텔 타워 꼭대기를 잇는 배 모양 스카이파크 56층에 자리한 야외 전망대예요. 마리나 베이, 싱가포르 도심 스카이라인, 가든스 바이 더 베이를 360도로 조망할 수 있어요.',
+          tip: '피크 타임(17시~)은 사전 예약이 필수예요. 천둥·번개가 동반된 소나기가 오면 안전상 일시 폐쇄될 수 있으니 날씨를 확인하세요.',
+          map: 'Marina Bay Sands SkyPark Observation Deck'
+        },
+        {
+          art: 'supertree', name: '가든스 바이 더 베이 & 슈퍼트리쇼', en: 'Supertree Grove (Garden Rhapsody)',
+          hours: '슈퍼트리 그로브 05:00 – 02:00 / 공연 매일 19:45, 20:45', fee: '야외 정원·공연 무료 (온실·스카이웨이는 유료)', station: '베이프런트역 또는 가든스 바이 더 베이역(TE22)',
+          desc: '25~50m 높이의 초대형 인공 나무 18그루가 숲을 이루는 미래형 정원이에요. 밤마다 15분 동안 음악과 함께 수천 개의 조명이 춤추는 가든 랩소디 공연이 열려요.',
+          tip: '공연 시작 15분 전에 도착해 중앙 잔디밭에 앉으면 목이 덜 아프고 가장 예쁜 구도로 관람할 수 있어요.',
+          map: 'Supertree Grove Gardens by the Bay'
+        }
+      ]
+    },
+    {
+      day: 2, color: 'var(--l2)', dayTitle: '센토사 · 차이나타운 · 클락키 (1/22 금)',
+      items: [
+        {
+          art: 'beach', name: '실로소 비치 & 센서리스케이프', en: 'Siloso Beach & Sentosa Sensoryscape',
+          hours: '해변 24시간 개방', fee: '무료 (센토사 모노레일 입도료 4 SGD)', station: '센토사 모노레일 비치 스테이션 도보 5분',
+          desc: '센토사 섬의 대표적인 휴양 해변인 실로소 비치와, 자연·빛·향기를 테마로 6개 감각 정원을 연결한 산책로 센서리스케이프를 함께 둘러볼 수 있어요.',
+          tip: '그늘이 적은 해변 구간이 있으므로 모자·선글라스·생수를 꼭 챙기고, 섬 안에서는 무료 비치 셔틀을 적극 활용하세요.',
+          map: 'Siloso Beach Sentosa'
+        },
+        {
+          art: 'temple', name: '불아사 (붓다 투스 렐릭 템플)', en: 'Buddha Tooth Relic Temple',
+          hours: '매일 07:00 – 17:00 (박물관 09:00 – 17:00)', fee: '무료', station: '맥스웰역(TE18) 도보 2분 / 차이나타운역(NE4) 도보 7분',
+          desc: '부처님의 치아 사리를 모신 붉은 당나라 양식의 5층 사원이에요. 1층 본당의 황금 불상과 3층 불교 문화 박물관, 고즈넉한 옥상 난초 정원까지 볼거리가 알차요.',
+          tip: '민소매나 짧은 반바지·치마는 입장이 제한되며, 입구에서 무료로 사롱(긴 천)을 빌려 두를 수 있어요.',
+          map: 'Buddha Tooth Relic Temple Singapore'
+        },
+        {
+          art: 'street', name: '파고다 거리 & 스리 마리암만 사원', en: 'Pagoda Street & Sri Mariamman Temple',
+          hours: '사원 06:00 – 12:00, 18:00 – 21:00 (변동 가능)', fee: '거리·사원 입장 무료 (내부 촬영비 별도)', station: '차이나타운역(NE4) Exit A 바로 앞',
+          desc: '알록달록한 전통 샵하우스 아래 기념품 가게가 이어진 차이나타운 중심 골목과, 1827년 세워진 싱가포르에서 가장 오래된 힌두 사원을 함께 구경하는 코스예요.',
+          tip: '사원 입구 탑(고푸람)의 정교한 조각만 바깥에서 감상해도 충분히 멋져요. 내부 입장 시 신발을 벗어야 해요.',
+          map: 'Sri Mariamman Temple Singapore'
+        },
+        {
+          art: 'food', name: '맥스웰 푸드센터', en: 'Maxwell Food Centre',
+          hours: '08:00 – 22:00 (점포별 상이)', fee: '식사 1인 5~10 SGD 수준', station: '맥스웰역(TE18) 도보 2분',
+          desc: '100여 개 노점이 모인 싱가포르 대표 호커센터예요. 미쉐린 빕구르망에 오른 티안티안 하이난 치킨라이스, 굴전, 사탕수수 주스 등이 유명해요.',
+          tip: '현금(SGD 소액)을 받는 가게가 많아요. 휴지(티슈)를 테이블에 올려 자리를 맡는 현지 문화(초핑)도 재미있는 경험이에요.',
+          map: 'Maxwell Food Centre Singapore'
+        },
+        {
+          art: 'cruise', name: '클락키 & 싱가포르 리버 크루즈', en: 'Clarke Quay & Singapore River Cruise',
+          hours: '금~일 10:00 – 22:00 (마지막 출발 21:00경)', fee: '성인 약 28 SGD / 어린이 약 18 SGD (변동 가능)', station: '클락키역(NE5) 도보 5분',
+          desc: '형형색색의 강변 레스토랑이 모인 클락키에서 전기 범보트를 타고 약 40분 동안 보트키·풀러턴 호텔·머라이언·마리나 베이의 야경을 물 위에서 감상해요.',
+          tip: '야외 뒷좌석(오픈 데크)에 앉으면 사진이 잘 나와요. 저녁 시간대는 대기가 길 수 있으니 사전 온라인 예매를 추천해요.',
+          map: 'Clarke Quay River Cruise Jetty'
+        }
+      ]
+    },
+    {
+      day: 3, color: 'var(--l3)', dayTitle: '아랍 스트리트 · 부기스 (1/23 토)',
+      items: [
+        {
+          art: 'mosque', name: '술탄 모스크', en: 'Masjid Sultan',
+          hours: '방문객: 토~목 10:00–12:00, 14:00–16:00 (금 휴무)', fee: '무료', station: '부기스역(EW12·DT14) 도보 8분',
+          desc: '눈부신 황금빛 대형 돔과 첨탑이 상징인 싱가포르 최대 이슬람 사원이에요. 돔 아래 테두리가 수많은 유리병 밑부분으로 장식되어 있어 가까이서 보면 신기해요.',
+          tip: '긴바지와 소매 있는 상의가 필요하며 입구에서 무료 로브를 빌려 입을 수 있어요. 기도 시간에는 내부 관람이 잠시 중단돼요.',
+          map: 'Sultan Mosque Singapore'
+        },
+        {
+          art: 'street', name: '아랍 스트리트 · 핫지 레인 · 부소라 스트리트', en: 'Kampong Glam (Haji Lane & Bussorah St)',
+          hours: '상점 대략 11:00 – 20:00', fee: '무료', station: '부기스역(EW12) 도보 7분',
+          desc: '술탄 모스크가 정면으로 보이는 야자수 거리(부소라), 개성 넘치는 벽화와 편집숍이 가득한 좁은 골목(핫지 레인), 카펫·향수 가게가 모인 아랍 스트리트가 한데 어우러져 있어요.',
+          tip: '핫지 레인은 오후 2~5시 사이 상점들이 가장 활기차고 예쁜 젤라또·카페가 많아 더위를 식히기 좋아요.',
+          map: 'Haji Lane Singapore'
+        },
+        {
+          art: 'shop', name: '부기스 스트리트 & 부기스 정션', en: 'Bugis Street & Bugis Junction',
+          hours: '부기스 스트리트 10:00 – 22:00', fee: '무료', station: '부기스역(EW12·DT14) 바로 앞',
+          desc: '싱가포르 최대 규모의 실내 시장인 부기스 스트리트에서는 티셔츠·마그넷·열대과일 간식을 합리적인 가격에 살 수 있고, 맞은편 부기스 정션은 시원한 에어컨 몰이에요.',
+          tip: '부기스 스트리트 1층에서 망고·수박 생과일 주스를 저렴하게 마실 수 있고, 기념품 묶음 구매 시 흥정이나 할인 세트를 노려보세요.',
+          map: 'Bugis Street Singapore'
+        }
+      ]
+    },
+    {
+      day: 4, color: 'var(--l4)', dayTitle: '보타닉 가든 · 리틀인디아 · 오차드 · 창이 (1/24 일)',
+      items: [
+        {
+          art: 'garden', name: '싱가포르 보타닉 가든', en: 'Singapore Botanic Gardens',
+          hours: '매일 05:00 – 24:00 (국립 난초 정원 08:30 – 19:00)', fee: '식물원 무료 (국립 난초 정원 성인 15 SGD / 만 12세 이하 무료)', station: '네이피어역(TE12) 남문 / 보타닉 가든역(DT9) 북문',
+          desc: '160년 역사를 지닌 싱가포르 최초의 유네스코 세계문화유산 식물원이에요. 백조의 호수, 열대우림 산책로, 그리고 1,000여 종의 난초가 피어 있는 국립 난초 정원이 하이라이트예요.',
+          tip: '남문(네이피어역)에서 들어가 북문(보타닉 가든역)으로 걸어 나오면 리틀인디아행 MRT와 바로 연결되어 동선이 완벽해요. 모기 기피제를 뿌리세요.',
+          map: 'Singapore Botanic Gardens'
+        },
+        {
+          art: 'temple', name: '스리 비라마칼리암만 사원', en: 'Sri Veeramakaliamman Temple',
+          hours: '매일 05:30 – 12:00, 17:00 – 21:00', fee: '무료', station: '리틀인디아역(DT12·NE7) 도보 9분',
+          desc: '칼리 여신을 모신 리틀인디아의 대표 힌두 사원이에요. 입구 지붕을 빼곡하게 채운 형형색색의 신 조각상과 향 냄새, 종소리가 이국적인 분위기를 자아내요.',
+          tip: '낮 12시부터 오후 5시까지는 문을 닫으므로 오전 11시대에 도착하는 일정에 맞춰 꼭 먼저 들르세요.',
+          map: 'Sri Veeramakaliamman Temple Singapore'
+        },
+        {
+          art: 'food', name: '텍카 센터 & 무스타파 센터', en: 'Tekka Centre & Mustafa Centre',
+          hours: '텍카 06:30 – 21:00 / 무스타파 24시간', fee: '무료', station: '리틀인디아역(DT12) / 패러 파크역(NE8)',
+          desc: '텍카 센터는 인도식 커리·난·테타릭(밀크티)을 맛볼 수 있는 로컬 호커센터이고, 인근 무스타파 센터는 식료품·화장품·기념품을 없는 것 빼고 다 파는 24시간 대형 마트예요.',
+          tip: '무스타파 센터에서는 계산 후 봉투를 케이블타이로 묶어 주니(도난 방지), 마지막에 한 번에 결제하면 편해요.',
+          map: 'Mustafa Centre Singapore'
+        },
+        {
+          art: 'street', name: '에메랄드힐 & 오차드 로드', en: 'Emerald Hill Road & Orchard Road',
+          hours: '상시 개방 (오차드 몰 10:00 – 22:00)', fee: '무료', station: '서머셋역(NS23) 도보 3분',
+          desc: '화려한 쇼핑가 오차드 로드 바로 옆에 보존된 옛 페라나칸(화교+말레이 혼혈 문화) 주택가예요. 파스텔톤 외벽, 꽃무늬 타일, 전통 회전문(핀투 파가)이 아름다워요.',
+          tip: '실제 주민이 사는 조용한 골목이라 대화를 낮추고 집 안을 들여다보지 않는 에티켓을 지켜 주세요.',
+          map: 'Emerald Hill Road Singapore'
+        },
+        {
+          art: 'jewel', name: '주얼 창이 & 레인 보텍스', en: 'Jewel Changi Airport & Rain Vortex',
+          hours: '몰 24시간 (상점 10:00 – 22:00) / 폭포쇼 금~일 20·21·22시', fee: '폭포 관람·쇼 무료 (캐노피 파크 유료)', station: '창이공항 T1 직결 (T2·T3 도보 5~10분)',
+          desc: '유리 돔 천장 한가운데서 40m 아래로 떨어지는 세계 최대 실내 폭포(레인 보텍스)와 실내 열대 숲(포레스트 밸리)이 어우러진 공항 랜드마크예요.',
+          tip: '1층, 2층, 그리고 스카이트레인이 지나가는 다리 뷰가 모두 달라요. 출국 전 마지막으로 카야 토스트나 바쿠테를 먹기도 좋아요.',
+          map: 'Jewel Changi Airport'
+        }
+      ]
+    }
+  ];
+
+  var PACK = [
+    { g: '서류와 입국', items: [
+      ['p1', '여권 (유효기간 6개월 이상 확인)'], ['p2', 'SG Arrival Card 제출 완료 (1/19~21)'], ['p3', '항공권과 숙소 예약 확인서'],
+      ['p4', '여행자보험 증권'], ['p5', '가족 여권 사본 (휴대폰 사진)']] },
+    { g: '돈과 통신', items: [
+      ['p6', '해외 결제·컨택리스 카드 (트래블월렛 등, 1인 1장)'], ['p7', '싱가포르 달러 소액 현금 (호커센터용)'], ['p8', '로밍 또는 eSIM (그랩 앱 미리 설치)']] },
+    { g: '전자기기', items: [
+      ['p9', '멀티 어댑터 (Type G 영국식 3핀)'], ['p10', '충전기와 보조배터리 (반드시 기내 휴대)']] },
+    { g: '옷과 날씨', items: [
+      ['p11', '통풍 잘되는 여름옷'], ['p12', '접이식 우산 또는 우비 (1월 오후 소나기)'], ['p13', '얇은 겉옷 (실내·기내 강한 에어컨)'],
+      ['p14', '발 편한 운동화·샌들'], ['p15', '모자, 선글라스, 선크림'], ['p16', '수영복과 수경 (토요일 호텔 수영)'], ['p20', '사원·모스크용 긴바지와 소매 있는 옷']] },
+    { g: '건강과 금지품', items: [
+      ['p17', '상비약 (해열제, 소화제, 지사제, 밴드)'], ['p18', '모기 기피제 (보타닉 가든·야외)'], ['p19', '전자담배는 절대 챙기지 않기 (싱가포르 불법)']] }
+  ];
+
+  function defaults() {
+    return {
+      checks: {}, extra: {}, memos: {},
+      trip: {
+        out: '1/21(목) 07:45 김해 출발 → 13:35 창이 도착 (싱가포르항공)',
+        back: '1/24(일) 23:25 창이 출발 → 1/25(월) 06:45 김해 도착 (싱가포르항공)',
+        hotel: '싱가포르 요크 호텔 · 3박 (1/21 체크인, 1/24 체크아웃)'
+      },
+      pack: { done: {}, custom: [] }
+    };
+  }
+  var mem = null;
+  function load() {
+    var base = defaults();
+    var saved = null;
+    try { var s = localStorage.getItem(KEY); if (s) saved = JSON.parse(s); } catch (e) { saved = null; }
+    if (!saved) saved = mem;
+    if (saved && typeof saved === 'object') {
+      if (saved.checks) base.checks = saved.checks;
+      if (saved.extra) base.extra = saved.extra;
+      if (saved.memos) base.memos = saved.memos;
+      if (saved.trip) base.trip = saved.trip;
+      if (saved.pack) base.pack = saved.pack;
+    }
+    var dt = defaults().trip;
+    base.trip = base.trip || {};
+    for (var tk in dt) { if (!base.trip[tk]) base.trip[tk] = dt[tk]; }
+    base.pack = base.pack || { done: {}, custom: [] };
+    base.pack.done = base.pack.done || {};
+    base.pack.custom = base.pack.custom || [];
+    return base;
+  }
+  var state = load();
+  function save() {
+    mem = state;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장소 접근 불가 시 메모리에서만 유지 */ }
+  }
+
+  /* 안전한 DOM 생성 헬퍼 */
+  function appendChildSafe(parent, child) {
+    if (child == null || child === false) return;
+    if (Array.isArray(child)) {
+      child.forEach(function (item) { appendChildSafe(parent, item); });
+      return;
+    }
+    parent.append(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  function h(tag, props) {
+    var e = document.createElement(tag);
+    if (props) {
+      for (var k in props) {
+        var v = props[k];
+        if (k === 'class') e.className = v;
+        else if (k === 'text') e.textContent = v;
+        else if (k === 'html') e.innerHTML = v;
+        else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+        else if (v === true) e.setAttribute(k, '');
+        else if (v !== false && v != null) e.setAttribute(k, v);
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      appendChildSafe(e, arguments[i]);
+    }
+    return e;
+  }
+  function $(id) { return document.getElementById(id); }
+  function uid() { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function dateText(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일'; }
+  function makeArt(key) {
+    return h('div', { class: 'stop-art', html: ILLUST[key] || ILLUST.street });
+  }
+
+  /* 헤더: D-day 계산 */
+  function renderDday() {
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var diff = Math.round((DAYS[0].date - t0) / 864e5);
+    var lastDiff = Math.round((DAYS[4].date - t0) / 864e5);
+    var txt;
+    if (diff > 0) txt = 'D-' + diff;
+    else if (diff === 0) txt = 'D-DAY';
+    else if (lastDiff >= 0) txt = (1 - diff) + '일째';
+    else txt = '여행 끝';
+    $('dday').textContent = txt;
+  }
+
+  /* 현재 상태 변수 */
+  var curTab = 'plan';
+  var curDay = 0;
+  var moveOpen = true;
+  var curInfoSub = 'spots';
+  var curSpotDay = 0; // 0 = 전체
+
+  (function pickDay() {
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var idx = Math.round((t0 - DAYS[0].date) / 864e5);
+    if (idx >= 0 && idx < DAYS.length) curDay = idx;
+  })();
+
+  /* 이동 방법 카드 생성 */
+  function renderTransit(tr) {
+    if (!tr) return null;
+    var sum = h('summary', null,
+      h('span', { class: 'mtag', text: tr.mode }),
+      tr.lines ? h('span', { style: 'display:inline-flex;gap:4px;flex-wrap:wrap' },
+        tr.lines.map(function (code) {
+          var meta = LINE_META[code] || { label: code, c: 'var(--accent)' };
+          return h('span', { class: 'mline', style: '--lc:' + meta.c, text: meta.label });
+        })
+      ) : null,
+      tr.time ? h('span', { class: 'mtime', text: tr.time }) : null
+    );
+    var ol = h('ol', { class: 'msteps' });
+    (tr.steps || []).forEach(function (st, idx) {
+      ol.append(h('li', null, h('span', { class: 'mnum', text: String(idx + 1) }), h('span', { text: st })));
+    });
+    var mapUrl = (tr.from && tr.to)
+      ? 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(tr.from) + '&destination=' + encodeURIComponent(tr.to) + '&travelmode=' + (tr.gmode || 'transit')
+      : null;
+    var body = h('div', { class: 'move-body' },
+      ol,
+      tr.alt ? h('p', { class: 'malt' }, h('b', { text: '대안·팁: ' }), tr.alt) : null,
+      mapUrl ? h('a', { class: 'mmap', href: mapUrl, target: '_blank', rel: 'noopener', text: '구글 지도로 길찾기 ↗' }) : null
+    );
+    return h('details', { class: 'move', open: moveOpen }, sum, body);
+  }
+
+  /* 1. 일정 렌더링 */
+  function renderPlan() {
+    var days = $('days');
+    days.textContent = '';
+    DAYS.forEach(function (d, i) {
+      days.append(h('button', {
+        type: 'button', class: 'daybtn', style: '--c:var(--l' + (i + 1) + ')',
+        'aria-pressed': String(i === curDay),
+        onclick: function () { curDay = i; renderPlan(); }
+      },
+        h('span', { class: 'dn', text: 'DAY ' + d.no }),
+        h('span', { class: 'dd', text: (d.date.getMonth() + 1) + '/' + d.date.getDate() }),
+        h('span', { class: 'dw', text: WD[d.date.getDay()] })
+      ));
+    });
+
+    var d = DAYS[curDay];
+    var extra = (state.extra[d.no] || []);
+    var stops = d.stops.map(function (s, j) {
+      return { id: 'd' + d.no + 's' + j, t: s.t, tag: s.tag, art: s.art, n: s.n, d: s.d, transit: s.transit, extra: false };
+    }).concat(extra.map(function (s) {
+      return { id: s.id, t: '직접 추가', tag: '메모 일정', art: 'street', n: s.n, d: '직접 추가한 일정이에요.', transit: null, extra: true };
+    }));
+
+    var route = h('ol', { class: 'route', style: '--c:var(--l' + d.no + ')' });
+    stops.forEach(function (s) {
+      var done = !!state.checks[s.id];
+      var card = h('div', { class: 'stop-card' },
+        h('div', { class: 'stop-top' },
+          makeArt(s.art),
+          h('div', { class: 'stop-text' },
+            h('div', { class: 'stime-row' },
+              h('span', { class: 'stime', text: s.t }),
+              s.tag ? h('span', { class: 'sbadge', text: s.tag }) : null
+            ),
+            h('p', { class: 'sname', text: s.n }),
+            s.d ? h('p', { class: 'snote', text: s.d }) : null,
+            s.extra ? h('button', {
+              type: 'button', class: 'rm',
+              onclick: function () {
+                state.extra[d.no] = (state.extra[d.no] || []).filter(function (x) { return x.id !== s.id; });
+                delete state.checks[s.id]; save(); renderPlan();
+              }
+            }, '삭제') : null
+          )
+        ),
+        s.transit ? renderTransit(s.transit) : null
+      );
+
+      var li = h('li', { class: 'stop' + (done ? ' done' : '') },
+        h('button', {
+          type: 'button', class: 'dot', 'aria-pressed': String(done),
+          'aria-label': s.n + (done ? ' 체크 해제' : ' 다녀옴으로 체크'),
+          onclick: function () { state.checks[s.id] = !done; save(); renderPlan(); }
+        }),
+        card
+      );
+      route.append(li);
+    });
+
+    var memo = h('textarea', {
+      class: 'in', id: 'memo', rows: '3', placeholder: '예약 번호, 가고 싶은 식당, 챙길 것 등을 적어 두세요',
+      oninput: function (e) { state.memos[d.no] = e.target.value; save(); }
+    });
+    memo.value = state.memos[d.no] || '';
+
+    var addInput = h('input', { class: 'in', id: 'add-stop', type: 'text', placeholder: '일정 추가 (예: 저녁 칠리크랩)', 'aria-label': '일정 추가' });
+    var addForm = h('form', {
+      class: 'addrow', onsubmit: function (e) {
+        e.preventDefault();
+        var v = addInput.value.trim();
+        if (!v) return;
+        (state.extra[d.no] = state.extra[d.no] || []).push({ id: uid(), n: v });
+        save(); renderPlan();
+      }
+    }, addInput, h('button', { class: 'btn', type: 'submit' }, '추가'));
+
+    var hasTransit = stops.some(function (s) { return !!s.transit; });
+    var toggleBtn = hasTransit ? h('button', {
+      type: 'button', class: 'btn ghost sm',
+      text: moveOpen ? '이동 안내 모두 접기' : '이동 안내 모두 펼치기',
+      onclick: function () { moveOpen = !moveOpen; renderPlan(); }
+    }) : null;
+
+    var detail = $('day-detail');
+    detail.textContent = '';
+    detail.append(h('div', { class: 'panel' },
+      h('div', { class: 'dayhead-row' },
+        h('div', { class: 'dayhead', style: '--c:var(--l' + d.no + ')' },
+          h('p', { class: 'kicker', text: 'DAY ' + d.no + ' · ' + dateText(d.date) }),
+          h('h2', { text: d.title })),
+        toggleBtn),
+      route,
+      addForm,
+      d.tip ? h('p', { class: 'tip' }, h('b', { text: d.tip.l + ': ' }), d.tip.x) : null,
+      h('div', { class: 'field' }, h('label', { for: 'memo', text: '이날의 메모' }), memo)
+    ));
+  }
+
+  /* 헤더 항공·숙소 바인딩 */
+  function bindTrip() {
+    var pairs = [
+      ['f-out', 'v-out', 'out'],
+      ['f-back', 'v-back', 'back'],
+      ['hotel', 'v-hotel', 'hotel']
+    ];
+    pairs.forEach(function (p) {
+      var el = $(p[0]);
+      var view = $(p[1]);
+      var val = (state.trip && state.trip[p[2]]) || '';
+      el.value = val;
+      view.textContent = val || '-';
+      el.addEventListener('input', function () {
+        state.trip[p[2]] = el.value;
+        view.textContent = el.value || '-';
+        save();
+      });
+    });
+
+    var btn = $('trip-edit-btn');
+    var box = $('trip-edit');
+    btn.addEventListener('click', function () {
+      var open = box.hidden;
+      box.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '완료' : '정보 수정';
+    });
+  }
+
+  /* 2. 준비물 렌더링 */
+  function updatePackProgress() {
+    var ids = [];
+    PACK.forEach(function (g) { g.items.forEach(function (it) { ids.push(it[0]); }); });
+    state.pack.custom.forEach(function (c) { ids.push(c.id); });
+    var done = ids.filter(function (id) { return state.pack.done[id]; }).length;
+    $('pack-count').textContent = done + ' / ' + ids.length + ' 완료';
+    $('pack-bar').style.width = (ids.length ? (done / ids.length) * 100 : 0) + '%';
+  }
+  function packRow(id, text, removable) {
+    var cb = h('input', {
+      type: 'checkbox', id: 'pk-' + id,
+      onchange: function (e) { state.pack.done[id] = e.target.checked; save(); updatePackProgress(); }
+    });
+    cb.checked = !!state.pack.done[id];
+    return h('li', { class: 'item' }, cb, h('label', { for: 'pk-' + id, text: text }),
+      removable ? h('button', {
+        type: 'button', class: 'rm', 'aria-label': text + ' 삭제',
+        onclick: function () {
+          state.pack.custom = state.pack.custom.filter(function (c) { return c.id !== id; });
+          delete state.pack.done[id]; save(); renderPack();
+        }
+      }, '삭제') : null);
+  }
+  function renderPack() {
+    var root = $('pack-groups');
+    root.textContent = '';
+    PACK.forEach(function (g) {
+      var ul = h('ul');
+      g.items.forEach(function (it) { ul.append(packRow(it[0], it[1], false)); });
+      root.append(h('div', { class: 'card group' }, h('h3', { text: g.g }), ul));
+    });
+    if (state.pack.custom.length) {
+      var ul2 = h('ul');
+      state.pack.custom.forEach(function (c) { ul2.append(packRow(c.id, c.text, true)); });
+      root.append(h('div', { class: 'card group' }, h('h3', { text: '직접 추가' }), ul2));
+    }
+    updatePackProgress();
+  }
+  $('pack-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = $('pack-new');
+    var v = inp.value.trim();
+    if (!v) return;
+    state.pack.custom.push({ id: uid(), text: v });
+    inp.value = ''; save(); renderPack();
+  });
+  var resetTimer = null;
+  $('pack-reset').addEventListener('click', function () {
+    var b = $('pack-reset');
+    if (b.dataset.armed === '1') {
+      state.pack.done = {}; save(); renderPack();
+      b.dataset.armed = '0'; b.textContent = '체크 모두 해제';
+      clearTimeout(resetTimer);
+    } else {
+      b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 모두 해제돼요';
+      resetTimer = setTimeout(function () { b.dataset.armed = '0'; b.textContent = '체크 모두 해제'; }, 4000);
+    }
+  });
+
+  /* 3. 정보 탭: 일정별 관광지 가이드 + 서브탭 전환 */
+  function renderSpots() {
+    var filters = $('spot-filters');
+    filters.textContent = '';
+    var filterOpts = [{ v: 0, label: '전체 보기' }].concat(SPOTS.map(function (g) {
+      return { v: g.day, label: 'DAY ' + g.day };
+    }));
+    filterOpts.forEach(function (opt) {
+      filters.append(h('button', {
+        type: 'button', class: 'fpill', 'aria-pressed': String(curSpotDay === opt.v),
+        text: opt.label,
+        onclick: function () { curSpotDay = opt.v; renderSpots(); }
+      }));
+    });
+
+    var list = $('spot-list');
+    list.textContent = '';
+    SPOTS.forEach(function (group) {
+      if (curSpotDay !== 0 && group.day !== curSpotDay) return;
+      var wrap = h('div', { class: 'spot-day-group' },
+        h('div', { class: 'spot-day-hd' },
+          h('span', { class: 'spot-day-badge', style: '--c:' + group.color, text: 'DAY ' + group.day }),
+          h('h3', { class: 'spot-day-title', text: group.dayTitle })
+        )
+      );
+      group.items.forEach(function (sp) {
+        var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(sp.map);
+        wrap.append(h('article', { class: 'spot-card' },
+          h('div', { class: 'spot-head' },
+            makeArt(sp.art),
+            h('div', { class: 'spot-names' },
+              h('h4', { text: sp.name }),
+              h('p', { class: 'spot-en', text: sp.en })
+            )
+          ),
+          h('dl', { class: 'spot-meta' },
+            h('div', null, h('dt', { text: '운영 시간' }), h('dd', { text: sp.hours })),
+            h('div', null, h('dt', { text: '입장료 · 비용' }), h('dd', { text: sp.fee })),
+            h('div', null, h('dt', { text: '가까운 역' }), h('dd', { text: sp.station }))
+          ),
+          h('p', { class: 'spot-desc', text: sp.desc }),
+          h('p', { class: 'spot-tip' }, h('b', { text: '가족 여행 팁: ' }), sp.tip),
+          h('a', { class: 'mmap', href: mapUrl, target: '_blank', rel: 'noopener', text: '구글 지도에서 위치 보기 ↗' })
+        ));
+      });
+      list.append(wrap);
+    });
+  }
+
+  function switchInfoSub(sub) {
+    curInfoSub = sub;
+    $('sub-spots').setAttribute('aria-pressed', String(sub === 'spots'));
+    $('sub-basic').setAttribute('aria-pressed', String(sub === 'basic'));
+    $('info-spots').hidden = sub !== 'spots';
+    $('info-basic').hidden = sub !== 'basic';
+  }
+  $('sub-spots').addEventListener('click', function () { switchInfoSub('spots'); });
+  $('sub-basic').addEventListener('click', function () { switchInfoSub('basic'); });
+
+  /* 하단 탭 전환 (클릭/터치 직접 처리로 미리보기 및 배포 환경 모두 안정 작동) */
+  function switchTab(name, scrollTop) {
+    if (TABS.indexOf(name) < 0) name = 'plan';
+    curTab = name;
+    TABS.forEach(function (n) {
+      var panel = $('panel-' + n);
+      var btn = $('tab-' + n);
+      if (panel) panel.hidden = n !== name;
+      if (btn) btn.setAttribute('aria-current', n === name ? 'page' : 'false');
+    });
+    try {
+      if (history && history.replaceState) history.replaceState(null, '', '#' + name);
+    } catch (e) { /* 샌드박스 환경 무시 */ }
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  TABS.forEach(function (n) {
+    var btn = $('tab-' + n);
+    if (btn) {
+      btn.addEventListener('click', function () { switchTab(n, true); });
+    }
+  });
+  window.addEventListener('hashchange', function () {
+    var hTab = location.hash.slice(1);
+    if (TABS.indexOf(hTab) >= 0 && hTab !== curTab) switchTab(hTab, false);
+  });
+
+  /* 초기화 실행 */
+  renderDday();
+  bindTrip();
+  renderPlan();
+  renderPack();
+  renderSpots();
+  switchInfoSub('spots');
+
+  var initHash = location.hash.slice(1);
+  switchTab(TABS.indexOf(initHash) >= 0 ? initHash : 'plan', false);
+})();
+</script>
+
+</body>
+</html>
